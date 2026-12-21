@@ -2,11 +2,11 @@
     {
         "id":  "novelphoenix",
         "name":  "Novel Phoenix (Comments)",
-        "version":  "1.1.1-honami.1",
+        "version":  "1.1.1-honami.2",
         "lang":  "English",
         "site":  "https://novelphoenix.com/",
         "url":  "https://raw.githubusercontent.com/prag-matic/honami-extensions/main/novelphoenix.js",
         "iconUrl":  "https://raw.githubusercontent.com/lnreader/lnreader-plugins/plugins/v3.0.0/public/static/multisrc/novelfire/novelphoenix/icon.png",
-        "sha256":  "2f64656f12d3908e8837c5b9d82b3e09bbac83724f3032497675b562af29e0c8"
+        "sha256":  "00d8974d5f2d06cea3128bebea36ecc6dbbc68321250097d3ea90a3cc52b049f"
     }
 ]

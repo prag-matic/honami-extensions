@@ -41,6 +41,25 @@ var e,t=function(){var e={};Object.defineProperty(e,"__esModule",{value:!0}),e.P
     return isNaN(num) ? null : num;
   }
 
+  function _extractCommentBody($, $text) {
+    if (!$text || !$text.length) return "";
+    var rawHtml = $text.html() || "";
+    var withBreaks = rawHtml
+      .replace(/<br\s*\/?>/gi, "\n")
+      .replace(/<\/(p|div|li|blockquote|h[1-6])\s*>/gi, "\n\n")
+      .replace(/<(p|div|li|blockquote|h[1-6])(\s[^>]*)?>/gi, "");
+    var decoded = _loadHtml("<div>" + withBreaks + "</div>")("div").text();
+    return decoded
+      .replace(/\r\n?/g, "\n")
+      .split("\n")
+      .map(function (line) {
+        return line.replace(/[ \t\f\v]+/g, " ").trim();
+      })
+      .join("\n")
+      .replace(/\n{3,}/g, "\n\n")
+      .trim();
+  }
+
   function _parseCommentItem($, el, parentId, out) {
     var $el = $(el);
     var $item = $el.hasClass("comment-item") ? $el : $el.children(".comment-item").first();
@@ -60,7 +79,7 @@ var e,t=function(){var e={};Object.defineProperty(e,"__esModule",{value:!0}),e.P
 
     var $text = $item.find("> .comment-body .comment-text").first();
     var isSpoiler = String($text.attr("data-spoiler") || "0") === "1";
-    var body = $text.text().replace(/\s+\n/g, "\n").trim();
+    var body = _extractCommentBody($, $text);
 
     var likes = _parseIntOrNull($item.find("> .comment-body .like-button span").first().text());
     var dislikes = _parseIntOrNull($item.find("> .comment-body .dislike-button span").first().text());
